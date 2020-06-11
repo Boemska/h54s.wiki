@@ -1,4 +1,4 @@
-# JavaScript API Reference
+
 
 Creating an instance of the adapter:
 
