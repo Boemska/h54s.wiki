@@ -23,7 +23,7 @@ The default configuration looks like this:
   metadataRoot: undefined,
   useMultipartFormData: true,
   RESTauth: false,
-  RESTauthLoginUrl: '/SASLogon/v1/tickets'
+  RESTauthLoginUrl: '/SASLogon/v1/tickets',
   sasVersion: v9
 }
 ```
