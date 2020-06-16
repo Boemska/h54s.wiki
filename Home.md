@@ -49,10 +49,10 @@ var paramTable = [paramsRow];
     data.addTable(paramTable,'controlTable');
 ```
 
-and the following SAS code would get you a table called `WORK.CONTROL` with three columns and one row:
+and the following SAS code would get you a table called `WORK.CONTROLTABLE` with three columns and one row:
 
 ```sas
-%bafGetDataset(controlTable, WORK.CONTROL);
+%bafGetDatasets;
 ```
 
 Voila.
