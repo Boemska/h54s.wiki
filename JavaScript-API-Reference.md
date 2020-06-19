@@ -17,10 +17,9 @@ The default configuration looks like this:
   loginUrl: '/SASLogon/Logon.do',
   maxXhrRetries: 5,
   retryAfterLogin: true
-  sasApp: 'Stored Process Web App 9.3',
   ajaxTimeout: 30000,
-  isRemoteConfig: false,
   metadataRoot: undefined,
+  isRemoteConfig: false,
   useMultipartFormData: true,
   RESTauth: false,
   RESTauthLoginUrl: '/SASLogon/v1/tickets',
@@ -42,9 +41,16 @@ Paused calls will be executed automatically after login if `retryAfterLogin` is 
 
 `ajaxTimeout` is the duration, in seconds, that an adapter instance will wait for a call before considering it a failure.
 
-`isRemoteConfig` should be set to true if you want the adapter to use a config object specified in a file called `h54sConfig.json` at the root of your web application. Config properties in the constructor will override the remote properties. You can register functions which are automatically executed when a remote config is loaded using `adapter.onRemoteConfigUpdate(callbackFn)`
-
 `metadataRoot` is the root metadata directory where your SAS programs for this application reside. With this set, the _program parameter passed to SAS will be `metadataRoot + sasProgram` for all calls made by that adapter instance.
+
+`isRemoteConfig` should be set to true if you want to set the adapter configuration through an external config object packaged separately from the rest of your app build. This is primarily there for packaging portability, i.e. where you want to allow the `metadataRoot` property on the target environment to be overridden at runtime to point to the SAS folder location where the back-end package was deployed, but without rebuilding your entire app. For example, if a customer deployed the back-end SAS services to a root of `/Public/Marketing/Apps 2020/My App`, you would set `isRemoteConfig` to true and include a file called `h54sConfig.json` at the root of your web application, which they would then configure with the contents of:
+
+```json
+  metadataRoot: "/Public/Marketing/Apps 2020/My App"
+}
+```
+
+Any config properties set in the `h54sConfig.json` remote config will override the properties set in the constructor. You can register functions which are automatically executed when a remote config is loaded using `adapter.onRemoteConfigUpdate(callbackFn)`.
 
 `useMultipartFormData` - default is `false`. Set to `true` if you want to send data using `application/x-www-form-urlencoded` type of form. In case it's true, data should be passed to `adapter.call` method as instance of `h54s.Tables` (deprecated) object. Otherwise, it will throw an error.
 
